@@ -11,10 +11,10 @@
 ## A sample issue
 
 <p align="center">
-  <a href="assets/digest.png"><img src="assets/digest.png" width="490" alt="Sample digest in Chinese. Four eligible papers, three reviewed, two picks on tactile sensing and navigation."></a>
+  <a href="assets/digest-en.png"><img src="assets/digest-en.png" width="490" alt="Sample digest in English. Four eligible papers, three reviewed, two picks on tactile sensing and navigation."></a>
 </p>
 
-The offline demo uses fictional papers and fixed reviews. This issue asks when touch helps a robot hold its grip and whether a navigation detour is worth the extra time. Live digests support English and Chinese.
+This sample uses fictional papers and fixed reviews. Open `examples/preview-en.html` in a checkout of the main branch to explore the English version. The offline demo in v0.3.0 uses the [Chinese sample](assets/digest.png).
 
 ## Why PaperPulse?
 

@@ -9,7 +9,7 @@ FILES = set(
     """
 .gitignore RELEASE.md assets/logo.svg assets/banner.svg assets/badges.svg LICENSE README.md THIRD_PARTY.md paperpulse.py pyproject.toml requirements-semantic.txt
 src/paperpulse/presets/default.json src/paperpulse/presets/robotics.json docs/design.md docs/privacy.md
-prompts/research_review.md examples/preview.html
+prompts/research_review.md examples/preview.html examples/preview-en.html
 scripts/check_release.py scripts/download_model.py scripts/install.sh tests/test_core.py tests/test_daily.py README.zh-CN.md docs/automation.md docs/showcase.html
 """.split()
 )
@@ -22,6 +22,7 @@ FILES.update(
 )
 # Only reviewed PNGs can be packaged. Recheck pixels and metadata before a hash update.
 REVIEWED_IMAGES = {
+    "assets/digest-en.png": "284e167d93cd3ff90085e1353c65b0341aa2aae7673f7ec6985cd4c95631d3fb",
     "assets/digest.png": "9e9e493a18cf370a151dcb9811aa7fcd31cd6785d43f79d3f10669b5cda00720",
     "assets/architecture.png": "bfb350dc19ce8483cf6341a9f458429bed81419465acb4815f17642bc1bc9081",
 }
