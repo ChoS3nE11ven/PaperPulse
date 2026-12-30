@@ -24,7 +24,9 @@ This sample uses fictional papers and fixed reviews. Open `examples/preview-en.h
 
 ## How it works
 
-![PaperPulse workflow. arXiv, topics and optional Zotero feed a local filter. Rules, Codex or Ollama produce a local digest with optional self-delivery.](assets/architecture.png)
+<p align="center">
+  <a href="assets/architecture.png"><img src="assets/architecture.png" width="700" alt="PaperPulse workflow. arXiv, topics and optional Zotero feed a local filter. Rules, Codex or Ollama produce a local digest with optional self-delivery."></a>
+</p>
 
 PaperPulse checks for duplicates, topic matches and evidence in the abstract. Model reviews weigh relevance (30%), novelty (25%), research insight (20%), evidence (15%) and reproducibility (10%). If reproducibility is unknown, the other scores share its weight proportionally. [Ranking details and manual review](docs/design.md)
 
