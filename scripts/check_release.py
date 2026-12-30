@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 FILES = set(
     """
-.gitignore RELEASE.md assets/logo.svg assets/banner.svg assets/digest.png LICENSE README.md THIRD_PARTY.md paperpulse.py pyproject.toml requirements-semantic.txt
+.gitignore RELEASE.md assets/logo.svg assets/banner.svg assets/badges.svg LICENSE README.md THIRD_PARTY.md paperpulse.py pyproject.toml requirements-semantic.txt
 src/paperpulse/presets/default.json src/paperpulse/presets/robotics.json docs/design.md docs/privacy.md
 prompts/research_review.md examples/preview.html
 scripts/check_release.py scripts/download_model.py scripts/install.sh tests/test_core.py tests/test_daily.py README.zh-CN.md docs/automation.md docs/showcase.html
@@ -20,6 +20,12 @@ FILES.update(
 FILES.update(
     "src/paperpulse/samples/" + s + ".json" for s in "config papers library selection".split()
 )
+# Only reviewed PNGs can be packaged. Recheck pixels and metadata before a hash update.
+REVIEWED_IMAGES = {
+    "assets/digest.png": "9e9e493a18cf370a151dcb9811aa7fcd31cd6785d43f79d3f10669b5cda00720",
+    "assets/architecture.png": "bfb350dc19ce8483cf6341a9f458429bed81419465acb4815f17642bc1bc9081",
+}
+FILES.update(REVIEWED_IMAGES)
 RULES = {
     "email": r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}",
     "personal path": r"/(?:Users|home|private/(?:tmp|var))/[^/\s]+/|[A-Z]:\\Users\\",
@@ -47,14 +53,9 @@ def checked():
     result = {}
     for name in sorted(FILES):
         data = (ROOT / name).read_bytes()
-        if name == "assets/digest.png":
-            if (
-                hashlib.sha256(data).hexdigest()
-                != "9e9e493a18cf370a151dcb9811aa7fcd31cd6785d43f79d3f10669b5cda00720"
-            ):
-                raise ValueError(
-                    "Screenshot changed. Manually verify content and metadata before updating the digest."
-                )
+        if name in REVIEWED_IMAGES:
+            if hashlib.sha256(data).hexdigest() != REVIEWED_IMAGES[name]:
+                raise ValueError(f"Review changed image and metadata before packaging {name}")
             result[name] = data
             continue
         if len(data) > 256_000 or b"\0" in data:

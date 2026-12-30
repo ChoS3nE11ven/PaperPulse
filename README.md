@@ -1,94 +1,95 @@
-![PaperPulse banner](assets/banner.svg)
+![PaperPulse — Up to three papers worth reading today](assets/banner.svg)
 
-# PaperPulse
+<p align="center">
+  <img src="assets/badges.svg" width="480" alt="Version 0.3.0 · Python 3.9+ · macOS · Apache 2.0">
+</p>
 
-**A short research digest shaped by what you read.** Pick topics or connect selected Zotero collections. PaperPulse filters recent arXiv submissions, then turns the shortlist into up to three reading suggestions. You can review the result before enabling any delivery.
+**Turn your Zotero reading habits into a daily arXiv shortlist.** Start with keywords, add your recent collections, and use your own Codex CLI to ask what each paper contributes and where the evidence falls short.
 
-[Release notes](RELEASE.md) · [简体中文](README.zh-CN.md) · [Open the local tour](docs/showcase.html) · [Sample digest](examples/preview.html) · [Privacy](docs/privacy.md) · [Scheduling](docs/automation.md)
+[Download ZIP](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.3.0/PaperPulse-v0.3.0.zip) · [Quick start](#quick-start) · [Review with Codex](#review-with-codex) · [简体中文](README.zh-CN.md) · [Release notes](RELEASE.md)
 
-## Try it offline
+## A sample issue
 
-Unzip the source, open a terminal in the folder containing `paperpulse.py` and use Python 3.9 or newer. The core has no third-party Python dependencies. No installer, account, Git repository or background service is needed.
+<p align="center">
+  <a href="assets/digest.png"><img src="assets/digest.png" width="490" alt="Sample digest in Chinese. Four eligible papers, three reviewed, two picks on tactile sensing and navigation."></a>
+</p>
+
+The offline demo uses fictional papers and fixed reviews. This issue asks when touch helps a robot hold its grip and whether a navigation detour is worth the extra time. Live digests support English and Chinese.
+
+## Why PaperPulse?
+
+- **Follow changing interests.** Selected Zotero collections give a boost to topics you have saved papers about in the past 60 days. You can also start with topics alone.
+- **Read for evidence.** Codex or Ollama reviews the idea, the supporting experiments and the limitations. The default rules mode shows excerpts from the authors’ abstracts.
+- **Skip quiet days.** Model review can pick zero to three papers across any mix of topics. Empty issues produce no email.
+
+## How it works
+
+![PaperPulse workflow. arXiv, topics and optional Zotero feed a local filter. Rules, Codex or Ollama produce a local digest with optional self-delivery.](assets/architecture.png)
+
+PaperPulse checks for duplicates, topic matches and evidence in the abstract. Model reviews weigh relevance (30%), novelty (25%), research insight (20%), evidence (15%) and reproducibility (10%). If reproducibility is unknown, the other scores share its weight proportionally. [Ranking details and manual review](docs/design.md)
+
+## Quick start
+
+Unzip the [source package](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.3.0/PaperPulse-v0.3.0.zip) and open a terminal in the folder containing `paperpulse.py`. The core runs on macOS with Python 3.9 or newer and uses only the standard library.
+
+**Try the offline demo.** This command needs no account, network access or library.
 
 ```sh
 python3 paperpulse.py demo
 ```
 
-Open `runs/demo/digest.html`. This Chinese sample uses five fictional submissions and fixed scores. For another run add `--out runs/another-demo`. The tour and sample also open from disk without Python.
+Open `runs/demo/digest.html`. For another run, add `--out runs/another-demo`. To explore the review options offline, open `docs/showcase.html` from the extracted folder.
 
-<details>
-<summary>See the rendered sample with fictional papers</summary>
-
-![Example digest](assets/digest.png)
-
-</details>
-
-## Make your first digest
+**Get a live preview.** Choose your topics and arXiv categories in the wizard. You can select `codex` here if you have already signed in. Skip the Zotero prompt to start without a library.
 
 ```sh
 python3 paperpulse.py init
 python3 paperpulse.py run
 ```
 
-Choose a starting template, enter English terms separated by commas, and confirm the arXiv categories. Press Enter to accept each default. Leave the Zotero path empty to start with topics alone. The wizard saves a private profile and never runs the reviewer. The second command queries arXiv and prints a local preview path when there are picks. It never sends mail or commits history.
+Run `init` once per profile. On subsequent days, `run` fetches recent submissions and prints the preview path if any papers qualify. It leaves history unchanged and sends no mail.
 
-### Start directly with Codex
+## Review with Codex
 
-Install the [Codex CLI](https://developers.openai.com/codex/cli/) separately. In your own terminal check `codex login status`. If needed, run `codex login` and finish [sign-in](https://developers.openai.com/codex/auth/) in your browser. Use a compatible CLI exposing `--ephemeral`, `--ignore-user-config` and `--output-schema` in `codex exec --help`. CLI access and usage depend on your own account. PaperPulse never asks for a token.
+Install the [Codex CLI](https://developers.openai.com/codex/cli/) and check `codex login status`. If necessary, run `codex login` and complete [sign-in](https://developers.openai.com/codex/auth/). Check that `codex exec --help` lists `--ephemeral`, `--ignore-user-config` and `--output-schema`.
 
-With a fresh profile, use these two commands **instead of** the wizard.
+**Already initialized?** Switch the reviewer and generate a preview.
+
+```sh
+python3 paperpulse.py prefs --reviewer codex
+python3 paperpulse.py run
+```
+
+**Starting fresh?** You can skip the wizard and use the robotics preset.
 
 ```sh
 python3 paperpulse.py init --defaults --reviewer codex --preset robotics --topics "robot learning,contact sensing"
 python3 paperpulse.py run
 ```
 
-Already ran `init`? Switch with `python3 paperpulse.py prefs --reviewer codex`. Use `--language zh` for Chinese. The Codex path uses [non-interactive execution](https://developers.openai.com/codex/noninteractive/) and your existing CLI sign-in. Each nonempty review requests one model run, defaulting to 20 candidates. A preview can consume quota. No model is called by `demo`, `init` or `doctor`. Check the [data boundary](docs/privacy.md) before using model review.
+Each nonempty shortlist requests one [Codex CLI review](https://developers.openai.com/codex/noninteractive/) using your account. Previews can consume quota. By default, at most 20 candidate titles, abstracts and interest signals go to the reviewer. Read the [data boundaries](docs/privacy.md) before opting in. No model runs during `demo`, `init` or `doctor`.
 
-| Reviewer | How it works | Setup after initialization |
-| --- | --- | --- |
-| Rules, default | Keep retrieval order, show author excerpts, no model scores | `prefs --reviewer rules` |
-| Codex | Evaluate the shortlist and explain the strongest ideas | `prefs --reviewer codex`, optional `--model NAME` |
-| Ollama | Ask an already running local server for [structured output](https://docs.ollama.com/capabilities/structured-outputs) | `prefs --reviewer ollama --model LOCAL_NAME --limit 6` |
+## Personalization
 
-Use an installed Ollama model that fits your context window. The client talks directly to loopback, disables redirects and never pulls models. Verify the server and its model are local. Invalid responses stop the run. No backend fallback occurs.
-
-## Personalize without editing code
-
-Prefix the commands below with `python3 paperpulse.py`. Use `--home PATH` **before** the command to isolate profiles. Settings, run folders, logs and history stay under `~/.paperpulse` by default. Repeating `init` cannot replace a profile.
+Use `python3 paperpulse.py prefs` to adjust a profile. The following examples are independent.
 
 | Goal | Command |
 | --- | --- |
-| Replace extra keywords and change arXiv feeds | `prefs --topics "vision language,3D perception" --categories cs.CV,cs.RO` |
-| Switch the writing language and cap review size | `prefs --language zh --limit 12` |
-| Connect Zotero and map collections by name | `prefs --zotero ~/Zotero` |
-| Disconnect the library and embeddings | `prefs --zotero ""` |
-| Check paths, selected collections and prerequisites offline | `doctor` |
-| Generate an issue and advance history once per day | `daily` |
-| Prepare opt-in self-delivery or scheduling | [Automation guide](docs/automation.md) |
+| Replace extra topics and categories | `python3 paperpulse.py prefs --topics "3D perception,robot learning" --categories cs.CV,cs.RO` |
+| Write in Chinese and review up to 12 candidates | `python3 paperpulse.py prefs --language zh --limit 12` |
+| Map Zotero collections by name | `python3 paperpulse.py prefs --zotero ~/Zotero` |
+| Disconnect Zotero and embeddings | `python3 paperpulse.py prefs --zotero ""` |
+| Read excerpts without a model | `python3 paperpulse.py prefs --reviewer rules` |
+| Use an installed local model | `python3 paperpulse.py prefs --reviewer ollama --model LOCAL_NAME --limit 6` |
+| Check the local configuration | `python3 paperpulse.py doctor` |
 
-The five-day search window uses UTC submission dates. On HTTP 429 or 503, run and daily use the latest arXiv Atom announcements and label reduced coverage. Collection weights reflect the last 60 days. Topic matches, evidence signals and duplicate removal narrow the pool. The review considers relevance, novelty, transferable insight, evidence and reproducibility. There are no topic quotas. A day with no picks produces no email. Rules mode uses retrieval signals alone. Full settings live in `settings.json` under your profile. See [ranking and manual review](docs/design.md).
+For Ollama, replace `LOCAL_NAME` with an installed model that supports [structured output](https://docs.ollama.com/capabilities/structured-outputs). Start the server locally and verify the model fits your context window. An invalid review stops the run. PaperPulse never switches providers automatically.
 
-## Architecture
+Profiles live under `~/.paperpulse`. To isolate a second profile, place `--home PATH` before the command. The default search window covers five UTC submission days. On HTTP 429 or 503, `run` and `daily` use the latest arXiv Atom announcements and flag the narrower coverage.
 
-```mermaid
-flowchart LR
-  A[arXiv metadata] --> C[Local filter and deduplication]
-  B[Topics] --> C
-  Z[Optional Zotero snapshot] --> W[60-day weights and optional MiniLM]
-  W --> C
-  C --> R{Reviewer}
-  R -->|Codex or Ollama| V[Validate scores and picks]
-  R -->|Rules| E[Extract excerpts]
-  V --> H[HTML / text / EML]
-  E --> H
-  H --> P[Private preview]
-  H -->|daily with explicit send| M[Self-only Gmail SMTP]
-```
+### Optional semantic search
 
-## Optional semantic search
-
-With Python 3.11 and a mapped Zotero library, run these commands from a fresh source folder. Installation downloads dependencies and checksummed model files. It refuses an existing `.venv`. Keep the project in place after scheduling.
+With Python 3.11 and a mapped Zotero library, run these commands in a fresh source folder. The installer downloads dependencies and checksummed MiniLM files and stops if `.venv` already exists.
 
 ```sh
 sh scripts/install.sh --semantic
@@ -97,10 +98,22 @@ sh scripts/install.sh --semantic
 .venv/bin/paperpulse run
 ```
 
-Keep using `.venv/bin/paperpulse` for this profile, including when exporting a schedule. For a basic isolated CLI installation use `sh scripts/install.sh` without the extra flag. The checkout launcher needs neither install step.
+Keep using `.venv/bin/paperpulse` for this profile, including when exporting a schedule. For the basic isolated CLI, use `sh scripts/install.sh` without the extra flag.
 
-## Verification and limitations
+## Automation and delivery
 
-Tested on macOS with synthetic data, mocked model services and simulated SMTP. POSIX locking is required for `run` and `daily`. Scheduling targets macOS. Live accounts, delivery and other platforms require separate verification. From clean source run `python3 -B -m unittest discover -s tests` and `python3 -B scripts/check_release.py`. The release audit rejects generated files, including caches and virtual environments.
+| Command | Effect |
+| --- | --- |
+| `python3 paperpulse.py run` | Preview locally without marking papers as processed. |
+| `python3 paperpulse.py daily` | Generate locally once per day and record processed candidates. |
+| `python3 paperpulse.py schedule --at 14:00` | Export an inactive macOS schedule. No job is installed. |
 
-[Apache License 2.0](LICENSE) covers the project code. See [third-party notices](THIRD_PARTY.md) for optional dependencies and data sources.
+Keep local output or opt into Gmail delivery to yourself. Sending requires separate credentials and an explicit `--send`. Follow the [automation and recovery guide](docs/automation.md) before enabling it.
+
+## Privacy and license
+
+Zotero queries run against a temporary snapshot. Keep your profile, issue folders, credentials and library outside the repository. See [privacy and release checks](docs/privacy.md).
+
+The primary platform is macOS. `run` and `daily` require POSIX file locking. Tests simulate model calls and SMTP delivery. Run `python3 -B -m unittest discover -s tests` and `python3 -B scripts/check_release.py` from clean source. The release audit rejects caches, virtual environments and other generated files.
+
+[Apache License 2.0](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [Release notes](RELEASE.md)

@@ -1,59 +1,96 @@
-![PaperPulse](assets/banner.svg)
+![PaperPulse 每日论文精选](assets/banner.svg)
 
-# PaperPulse 中文指南
+<p align="center">
+  <img src="assets/badges.svg" width="480" alt="版本 0.3.0 · Python 3.9+ · macOS · Apache 2.0">
+</p>
 
-每天从近期 arXiv 论文里挑选零到三篇。可以只输入关键词，也可以结合 Zotero 近 60 天的收藏。默认只生成本地预览。
+**让最近读过的论文帮你筛选下一篇。** PaperPulse 从 arXiv 收集新论文，结合关键词和可选的 Zotero 收藏生成候选清单。你可以让自己的 Codex 比较论文的新意、实验依据和局限，每天最多选三篇。
 
-[项目展示](docs/showcase.html) · [虚构日报](examples/preview.html) · [英文 README 和架构图](README.md) · [数据边界](docs/privacy.md)
+[下载源码包](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.3.0/PaperPulse-v0.3.0.zip) · [快速开始](#快速开始) · [用 Codex 精筛](#用-codex-精筛) · [English](README.md) · [版本说明](RELEASE.md)
 
-## 离线看效果
+## 一期日报是什么样的
 
-下载并解压源码，在含有 `paperpulse.py` 的目录打开终端。基础版需要 Python 3.9 或更新版本，无需安装 Python 依赖。
+<p align="center">
+  <a href="assets/digest.png"><img src="assets/digest.png" width="490" alt="虚构日报示例。三篇候选中选出两篇，分别讨论触觉抓取和机器人导航。"></a>
+</p>
+
+这期离线示例使用虚构论文和预设评分。点击图片可以查看大图。实际日报支持中文和英文。
+
+## 为什么用 PaperPulse
+
+- **兴趣随收藏变化。** 可选接入 Zotero，指定分类里近 60 天的新收藏会提高对应研究方向的权重。只用关键词也能开始。
+- **知道论文为什么值得读。** Codex 或 Ollama 可以比较方法、证据和局限。默认规则模式直接展示作者摘要节选。
+- **不按方向凑数。** 模型可以从同一方向选多篇，也可以一篇都不选。没有入选论文时不发邮件。
+
+## 筛选流程
+
+![从 arXiv、关键词和可选的 Zotero 收藏开始，先在本地过滤和去重，再选择规则、Codex 或 Ollama 生成日报。可单独启用发给自己的邮件。](assets/architecture.png)
+
+初筛会查重、匹配主题并寻找摘要中的评估线索。精筛按相关性 30%、创新性 25%、研究启发性 20%、实验证据 15%、可复现性 10% 计分。可复现性未知时，其他四项按比例分配权重。[查看评分规则和手动评审方法](docs/design.md)
+
+## 快速开始
+
+解压源码，在含有 `paperpulse.py` 的目录打开终端。基础版在 macOS 上只需要 Python 3.9 或更新版本，无需安装额外依赖。
+
+**先离线看效果。** 这条命令无需账号，不联网、不读取个人文库。
 
 ```sh
 python3 paperpulse.py demo
 ```
 
-打开 `runs/demo/digest.html`。示例使用虚构论文和固定评分，不调用模型、不读取个人文库。也可直接打开 `examples/preview.html`。
+打开 `runs/demo/digest.html`。再次体验时加上 `--out runs/another-demo`，避免覆盖上次结果。也可以在解压目录里打开 `docs/showcase.html`，了解不同的评审方式。
 
-## 两步获取真实论文
-
-新用户可以先运行下面两条命令。已有配置时直接用第二条。
+**两步获取真实论文。** 新用户可以直接使用机器人模板。已初始化的用户只需执行第二条命令。
 
 ```sh
 python3 paperpulse.py init --defaults --preset robotics --language zh
 python3 paperpulse.py run
 ```
 
-本地规则模式会从 arXiv 获取论文，生成摘要摘录。主接口返回 429 或 503 时，预览和每日任务会改用官方 Atom 最新一期公告，并标明检索范围缩小。公告没有可用数据时停止，不更新历史。
+想自己选方向，可把第一条换成 `python3 paperpulse.py init`，按提示输入英文关键词和 arXiv 分类。没有 Zotero 可以按回车跳过。`run` 会联网检索，有入选论文时打印本地预览路径，不发信、不更新处理历史。
 
-## 用自己的 Codex 精筛
+## 用 Codex 精筛
 
-先安装 [Codex CLI](https://developers.openai.com/codex/cli/)。在终端运行 `codex login status` 确认登录方式，需要登录时运行 `codex login` 并按提示使用自己的账号。请确认 `codex exec --help` 支持 `--ephemeral`、`--ignore-user-config` 和 `--output-schema`。不需要把密钥填进 PaperPulse。每次真实评审会使用个人账号可用额度。
+先安装 [Codex CLI](https://developers.openai.com/codex/cli/)，用 `codex login status` 确认登录状态。需要登录时运行 `codex login`。请确认 `codex exec --help` 支持 `--ephemeral`、`--ignore-user-config` 和 `--output-schema`。
 
-已有配置时先执行 `python3 paperpulse.py prefs --reviewer codex --language zh`，然后执行 `run`。未初始化时可使用下面两条命令。示例使用机器人方向，输出中文日报。
+**已经初始化**，切换评审方式即可。
+
+```sh
+python3 paperpulse.py prefs --reviewer codex --language zh
+python3 paperpulse.py run
+```
+
+**第一次使用**，可以直接选择 Codex 和机器人模板。
 
 ```sh
 python3 paperpulse.py init --defaults --preset robotics --reviewer codex --language zh
 python3 paperpulse.py run
 ```
 
-第一条只在本地创建配置。第二条联网查询 arXiv，有候选时最多启动一次 Codex 评审。完成后打开终端显示的 HTML 路径。预览不发信、不记入已处理历史。候选为零或模型认为没有值得读的论文时，会跳过日报。
+每次有候选时会请求一次模型评审，默认最多提交 20 篇候选的标题、摘要和兴趣信号。预览也会使用个人账号额度。`demo`、`init` 和 `doctor` 不会调用模型。开启前请阅读[数据边界](docs/privacy.md)。
 
-想自己选方向，可用 `python3 paperpulse.py init` 代替第一条。默认模式为规则摘录。输入英文关键词，用逗号分开。没有 Zotero 可以直接回车跳过。向导只需运行一次。
+## 个性化配置
 
-## 后续调整
+| 目的 | 命令 |
+| --- | --- |
+| 替换额外关键词和检索分类 | `python3 paperpulse.py prefs --topics "tactile sensing,robot learning" --categories cs.RO,cs.CV` |
+| 把候选上限调至 12 篇 | `python3 paperpulse.py prefs --limit 12` |
+| 按提示映射 Zotero 分类 | `python3 paperpulse.py prefs --zotero ~/Zotero` |
+| 断开文库和语义检索 | `python3 paperpulse.py prefs --zotero ""` |
+| 切回规则摘录 | `python3 paperpulse.py prefs --reviewer rules` |
+| 连接已启动的本地 Ollama，替换模型名 | `python3 paperpulse.py prefs --reviewer ollama --model LOCAL_NAME --limit 6` |
+| 检查本地配置 | `python3 paperpulse.py doctor` |
 
-```sh
-python3 paperpulse.py prefs --topics "tactile sensing,robot learning" --categories cs.RO,cs.CV
-python3 paperpulse.py prefs --reviewer codex --language zh --limit 20
-python3 paperpulse.py doctor
-```
+`--topics` 保留模板词。要完全替换模板、调整权重或时间窗口，可编辑 `~/.paperpulse/settings.json` 中的 research。映射文库时，多个分类名称用 `|` 分隔，子目录需单独填写。可选的 Paperfind 与 MiniLM 安装步骤见[英文指南](README.md#optional-semantic-search)。
 
-- `--topics` 替换额外关键词，模板词仍保留。要完全替换模板、调整权重或时间窗口，可编辑私有目录 `~/.paperpulse/settings.json` 里的 research。
-- 用 `prefs --zotero ~/Zotero` 接入文库，按提示为每个方向填写分类，多个名称用 `|` 分开。子目录需单独填写。只有选中的分类参与计算。`prefs --zotero ""` 断开文库。
-- 用 `prefs --reviewer rules` 切换为摘要摘录。用 `prefs --reviewer ollama --model LOCAL_NAME --limit 6` 连接已启动的本地 Ollama，替换模型名。语义检索额外安装方法见[英文说明](README.md#optional-semantic-search)。
-- `doctor` 检查本地配置和可执行文件。有文库时会读临时快照。不会发起登录、模型调用或投递。
-- `run` 只预览。`daily` 按天记录处理历史。发给自己需要显式加 `--send`。参见[投递和定时指南](docs/automation.md)。
+默认检索近五天的论文。主接口返回 429 或 503 时，`run` 和 `daily` 会使用 arXiv 最新一期公告，并标明覆盖范围缩小。公告没有可用数据时停止，不更新历史。
 
-如果需要单独的实验配置，请把 `--home 路径` 放在命令名之前。不要将配置、文库、输出或邮件加入公开仓库。当前以 macOS 为目标，模型和投递使用模拟接口验收。
+## 定时与投递
+
+`run` 用于预览。`daily` 会按天记录候选处理历史。`python3 paperpulse.py schedule --at 14:00` 只导出 macOS 定时配置，不自动安装。发给自己的 Gmail 需要单独配置凭据并显式启用 `--send`。详见[投递和定时指南](docs/automation.md#中文操作)。
+
+## 隐私与许可
+
+Zotero 查询在临时快照上进行。如需独立配置，把 `--home 路径` 放在命令名之前。请把文库、配置、输出和账号凭据放在公开仓库之外。当前主要支持 macOS，模型和邮件接口使用模拟数据测试。
+
+[隐私说明](docs/privacy.md) · [Apache 2.0 许可证](LICENSE) · [第三方声明](THIRD_PARTY.md)
