@@ -1,0 +1,9 @@
+# Optional backend tested with CPython 3.11. No model weights in this project.
+paperfind @ https://codeload.github.com/liuyq123/paperfind/zip/360286722902c31e4fd417a82a1d28258157c1f2#sha256=5f2e8277b32ad7afd93fa88c44cb41a18a5b66955d2011c8d58b8aa6a0603c56
+numpy==2.4.6
+onnxruntime==1.32.0
+tokenizers==0.23.3
+langchain-core==1.9.8
+langchain-openai==1.8.11
+langchain-chroma==1.2.0
+chromadb==1.5.9

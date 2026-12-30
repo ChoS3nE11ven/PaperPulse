@@ -1,0 +1,42 @@
+{
+  "groups": [
+    {
+      "data": {
+        "name": "Demo Grasping",
+        "key": "DEMO0000",
+        "parentCollection": null
+      }
+    },
+    {
+      "data": {
+        "name": "Demo Mapping",
+        "key": "DEMO0001",
+        "parentCollection": null
+      }
+    }
+  ],
+  "records": [
+    {
+      "key": "PAPER001",
+      "itemType": "preprint",
+      "title": "Tactile slip detection with low-cost sensors",
+      "abstractNote": "Tactile slip detection during grasping using contact signals and motor current.",
+      "added": "2099-01-03",
+      "DOI": "arxiv:9901.00004",
+      "collections": [
+        "DEMO0000"
+      ]
+    },
+    {
+      "key": "PAPER002",
+      "itemType": "preprint",
+      "title": "Route recovery under changing conditions",
+      "abstractNote": "Corridor mapping and route recovery with landmark maps.",
+      "added": "2098-10-06",
+      "DOI": "arxiv:9810.00001",
+      "collections": [
+        "DEMO0001"
+      ]
+    }
+  ]
+}

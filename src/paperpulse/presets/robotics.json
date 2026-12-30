@@ -1,0 +1,134 @@
+{
+  "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+  ],
+  "days": 5,
+  "timezone": "UTC",
+  "areas": {
+    "Manipulation": {
+      "collections": [
+        "Robot Hands",
+        "Tactile Sensors"
+      ],
+      "base": 2
+    },
+    "Locomotion": {
+      "collections": [
+        "Biped Control"
+      ],
+      "base": 2
+    },
+    "Planning": {
+      "collections": [
+        "Task Planning"
+      ],
+      "base": 1
+    },
+    "Robot learning": {
+      "collections": [
+        "Robot Learning"
+      ],
+      "base": 2
+    }
+  },
+  "focus": [
+    {
+      "name": "Dexterity",
+      "area": "Manipulation",
+      "bonus": 2,
+      "floor": 6,
+      "terms": [
+        "dexterous manipulation",
+        "dexterous hand",
+        "in-hand rotation",
+        "multifingered grasp"
+      ]
+    },
+    {
+      "name": "Humanoid simulation",
+      "area": "Locomotion",
+      "context": [
+        "humanoid",
+        "biped"
+      ],
+      "bonus": 1,
+      "terms": [
+        "simulation",
+        "sim-to-real",
+        "contact modeling"
+      ]
+    },
+    {
+      "name": "Planning",
+      "area": "Planning",
+      "bonus": 1,
+      "terms": [
+        "task planning",
+        "robot planning"
+      ]
+    },
+    {
+      "name": "Robot agents",
+      "area": "Planning",
+      "terms": [
+        "robot agent",
+        "robot agents",
+        "robot use agents",
+        "embodied agents",
+        "embodied agent",
+        "code as policies",
+        "robot programming",
+        "language conditioned planning"
+      ],
+      "bonus": 3
+    },
+    {
+      "name": "Generalist policies",
+      "area": "Robot learning",
+      "terms": [
+        "robot foundation models",
+        "robot foundation model",
+        "generalist robot",
+        "cross embodiment",
+        "robot policies",
+        "vision language action",
+        "robot learning"
+      ],
+      "bonus": 2
+    },
+    {
+      "name": "Robust control",
+      "area": "Robot learning",
+      "terms": [
+        "failure recovery",
+        "failure detection",
+        "failure handling",
+        "policy adaptation",
+        "perturbation recovery",
+        "error recovery"
+      ],
+      "context": [
+        "robot",
+        "robotic",
+        "robots",
+        "manipulation"
+      ],
+      "bonus": 2
+    },
+    {
+      "name": "Contact sensing",
+      "area": "Manipulation",
+      "terms": [
+        "tactile sensing",
+        "tactile feedback",
+        "in hand manipulation",
+        "multi fingered",
+        "tactile manipulation",
+        "contact rich manipulation"
+      ],
+      "bonus": 2
+    }
+  ]
+}

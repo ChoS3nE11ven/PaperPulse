@@ -1,0 +1,42 @@
+{
+  "categories": [
+    "cs.LG",
+    "cs.CL"
+  ],
+  "days": 5,
+  "timezone": "UTC",
+  "areas": {
+    "Learning": {
+      "collections": [
+        "Learning"
+      ],
+      "base": 1
+    },
+    "Language": {
+      "collections": [
+        "Language"
+      ],
+      "base": 1
+    }
+  },
+  "focus": [
+    {
+      "name": "Evaluation",
+      "area": "Language",
+      "bonus": 2,
+      "terms": [
+        "language evaluation",
+        "question answering"
+      ]
+    },
+    {
+      "name": "Adaptation",
+      "area": "Learning",
+      "bonus": 2,
+      "terms": [
+        "transfer learning",
+        "domain adaptation"
+      ]
+    }
+  ]
+}

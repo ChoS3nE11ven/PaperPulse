@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="PaperPulse">
+<rect width="80" height="80" rx="20" fill="#103735"/>
+<path d="M21 14H47L61 28V66H21Z" fill="#e7f7ea"/>
+<path d="M47 14V28H61Z" fill="#6addba"/>
+<path d="M10 44H30L36 33L44 54L50 41H70" stroke="#103735" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" fill="none"/>
+<path d="M9 44H20M62 41H71" stroke="#6addba" stroke-linecap="round" stroke-width="5"/>
+</svg>

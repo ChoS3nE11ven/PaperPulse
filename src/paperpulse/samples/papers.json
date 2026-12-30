@@ -1,0 +1,27 @@
+{
+  "9901.00001": {
+    "title": "SoftTrace: Detecting Slip Before a Grasp Fails",
+    "abstract": "We evaluate tactile slip detection by comparing contact changes against motor current. In synthetic trials, the fused detector reduces missed slips on soft objects. Rigid objects show little improvement.",
+    "created_date": "2099-01-13"
+  },
+  "9901.00002": {
+    "title": "LoopCheck: Finding the Way Back After a Detour",
+    "abstract": "A corridor mapping benchmark tests route recovery after landmarks move. Revisiting a previously observed junction reduces wrong turns but adds travel time.",
+    "created_date": "2099-01-13"
+  },
+  "9901.00003": {
+    "title": "QuietPalm: A New Slip Detection Benchmark",
+    "abstract": "Our synthetic dataset tests slip detection in one simulated grasp. No baseline or transfer experiment is included.",
+    "created_date": "2099-01-13"
+  },
+  "9901.00004": {
+    "title": "A known study",
+    "abstract": "We evaluate tactile slip detection.",
+    "created_date": "2099-01-13"
+  },
+  "9901.00005": {
+    "title": "A thought experiment on maps",
+    "abstract": "We propose a corridor mapping idea.",
+    "created_date": "2099-01-13"
+  }
+}

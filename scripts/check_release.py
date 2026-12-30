@@ -1,0 +1,87 @@
+"""Audit a source-only checkout. Optionally write an allowlisted ZIP outside it."""
+import argparse, hashlib
+from pathlib import Path
+import re
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = set(
+    """
+.gitignore RELEASE.md assets/logo.svg assets/banner.svg assets/digest.png LICENSE README.md THIRD_PARTY.md paperpulse.py pyproject.toml requirements-semantic.txt
+src/paperpulse/presets/default.json src/paperpulse/presets/robotics.json docs/design.md docs/privacy.md
+prompts/research_review.md examples/preview.html
+scripts/check_release.py scripts/download_model.py scripts/install.sh tests/test_core.py tests/test_daily.py README.zh-CN.md docs/automation.md docs/showcase.html
+""".split()
+)
+FILES.update(
+    "src/paperpulse/" + s + ".py"
+    for s in "__init__ arxiv cli encoder model pipeline ranking render review semantic support worker zotero daily setup delivery reviewer schedule".split()
+)
+FILES.update(
+    "src/paperpulse/samples/" + s + ".json" for s in "config papers library selection".split()
+)
+RULES = {
+    "email": r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}",
+    "personal path": r"/(?:Users|home|private/(?:tmp|var))/[^/\s]+/|[A-Z]:\\Users\\",
+    "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "secret": r"\b(?:gh[pousr]_|github_pat_|sk-|AIza|ya29\.|xox[baprs]-)[A-Za-z0-9._-]{15,}",
+    "credential": r"""(?i)(?:api[_-]?key|password|access[_-]?token|authorization)\s*[:=]\s*['"]?[a-z0-9_.-]{8,}""",
+    "local identifier": r"\b[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\b|zotero://select/[a-zA-Z0-9]",
+}
+
+
+def checked():
+    found = set()
+    for path in ROOT.rglob("*"):
+        rel = path.relative_to(ROOT)
+        if rel.parts[0] == ".git":
+            continue
+        if path.is_symlink():
+            raise ValueError(f"Symbolic link in {rel}")
+        if not path.is_dir():
+            found.add(rel.as_posix())
+    if found != FILES:
+        raise ValueError(
+            f"Unexpected files: {len(found-FILES)}. Missing files: {len(FILES-found)}. Use a clean source tree."
+        )
+    result = {}
+    for name in sorted(FILES):
+        data = (ROOT / name).read_bytes()
+        if name == "assets/digest.png":
+            if (
+                hashlib.sha256(data).hexdigest()
+                != "9e9e493a18cf370a151dcb9811aa7fcd31cd6785d43f79d3f10669b5cda00720"
+            ):
+                raise ValueError(
+                    "Screenshot changed. Manually verify content and metadata before updating the digest."
+                )
+            result[name] = data
+            continue
+        if len(data) > 256_000 or b"\0" in data:
+            raise ValueError(f"Binary or large file in {name}")
+        text = data.decode("utf-8")
+        for label, pattern in RULES.items():
+            if re.search(pattern, text):
+                raise ValueError(f"Possible {label} in {name}")
+        result[name] = data
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--zip", type=Path)
+    args = parser.parse_args()
+    sources = checked()
+    print(f"Checked {len(sources)} source files")
+    if args.zip:
+        if ROOT in args.zip.resolve().parents:
+            raise ValueError("Write archives outside the project")
+        with ZipFile(args.zip, "x") as archive:
+            for name, raw in sources.items():
+                info = ZipInfo("PaperPulse/" + name)
+                info.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
+                archive.writestr(info, raw, compress_type=ZIP_DEFLATED)
+
+
+if __name__ == "__main__":
+    main()

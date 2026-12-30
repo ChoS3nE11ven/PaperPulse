@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" role="img" aria-label="PaperPulse. A short reading list for your research.">
+<defs>
+<pattern id="dots" x="0" y="0" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#4c8578"/></pattern>
+<g id="sheet"><rect width="164" height="208" rx="12" fill="#f8f6ea" stroke="#103735" stroke-width="2"/><path d="M20 30H76" stroke="#15776a" stroke-width="9"/><path d="M20 53H139M20 65H110M20 144H136M20 156H127M20 168H137M20 180H90" stroke-width="4" stroke="#b9cfc3"/></g>
+</defs>
+<rect width="1200" height="310" rx="22" fill="#103735"/>
+<rect x="682" y="12" width="500" height="286" fill="url(#dots)"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="60" y="72" font-size="18" font-weight="bold" letter-spacing="4" fill="#8eebc4">RESEARCH DIGEST   /   LOCAL FIRST</text>
+<text x="54" y="171" font-size="96" fill="#faf7ea" font-weight="bold" letter-spacing="-5">Paper<tspan fill="#8eebc4">Pulse</tspan></text>
+<text x="60" y="239" font-size="31" fill="#e2e8d8">Up to three papers worth reading today.</text>
+</g>
+<g transform="translate(760 76) rotate(-13 82 104)"><use href="#sheet"/></g>
+<g transform="translate(926 72) rotate(13 82 104)"><use href="#sheet"/></g>
+<g transform="translate(843 33)"><use href="#sheet"/></g>
+<path d="M692 143H873L899 100L934 186L960 136H1142" stroke="#15776a" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M692 143H745M1107 136H1142" stroke="#8eebc4" stroke-width="8" stroke-linecap="round"/>
+<circle cx="1142" cy="136" r="9" fill="#ffc27c"/>
+</svg>

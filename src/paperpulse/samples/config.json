@@ -1,0 +1,42 @@
+{
+  "categories": [
+    "cs.RO",
+    "cs.CV"
+  ],
+  "timezone": "UTC",
+  "days": 5,
+  "areas": {
+    "Manipulation": {
+      "collections": [
+        "Demo Grasping"
+      ],
+      "base": 2
+    },
+    "Navigation": {
+      "collections": [
+        "Demo Mapping"
+      ],
+      "base": 1
+    }
+  },
+  "focus": [
+    {
+      "name": "Slip detection",
+      "area": "Manipulation",
+      "terms": [
+        "slip detection",
+        "tactile slip"
+      ],
+      "bonus": 2
+    },
+    {
+      "name": "Navigation",
+      "area": "Navigation",
+      "terms": [
+        "corridor mapping",
+        "route recovery"
+      ],
+      "bonus": 1
+    }
+  ]
+}
