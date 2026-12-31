@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 import os, tempfile
 from pathlib import Path
-from . import arxiv, delivery, pipeline, reviewer, setup, zotero
+from . import arxiv, bylines, delivery, pipeline, reviewer, setup, zotero
 from .support import ensure, read, save
 
 
@@ -39,6 +39,8 @@ def build(base, s, history, day, feed=None, before_review=None):
     if before_review and batch["hits"] and s["reviewer"] != "rules":
         before_review()
     choice = reviewer.select(batch, s)
+    if not feed:
+        bylines.enrich(batch, choice)
     path = Path(tempfile.mkdtemp(prefix="issue-" + str(day) + "-", dir=base))
     save(path / "batch.json", batch)
     save(path / "selection.json", choice)

@@ -1,12 +1,12 @@
 ![PaperPulse — Up to three papers worth reading today](assets/banner.svg)
 
 <p align="center">
-  <img src="assets/badges.svg" width="480" alt="Version 0.3.0 · Python 3.9+ · macOS · Apache 2.0">
+  <img src="assets/badges.svg" width="480" alt="Version 0.4.0 · Python 3.9+ · macOS · Apache 2.0">
 </p>
 
 **Turn your Zotero reading habits into a daily arXiv shortlist.** Start with keywords, add your recent collections, and use your own Codex CLI to ask what each paper contributes and where the evidence falls short.
 
-[Download ZIP](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.3.0/PaperPulse-v0.3.0.zip) · [Quick start](#quick-start) · [Review with Codex](#review-with-codex) · [简体中文](README.zh-CN.md) · [Release notes](RELEASE.md)
+[Download ZIP](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.4.0/PaperPulse-v0.4.0.zip) · [Quick start](#quick-start) · [Review with Codex](#review-with-codex) · [简体中文](README.zh-CN.md) · [Release notes](RELEASE.md)
 
 ## A sample issue
 
@@ -14,7 +14,11 @@
   <a href="assets/digest-en.png"><img src="assets/digest-en.png" width="490" alt="Sample digest in English. Four eligible papers, three reviewed, two picks on tactile sensing and navigation."></a>
 </p>
 
-This sample uses fictional papers and fixed reviews. Open `examples/preview-en.html` in a checkout of the main branch to explore the English version. The offline demo in v0.3.0 uses the [Chinese sample](assets/digest.png).
+The [English preview](examples/preview-en.html) uses fictional papers, names, institutions and scores. The first paper shows a long author list. The second credits a team.
+
+**Who wrote it?** Each paper shows authors and affiliations when available. With eight or more authors, the digest keeps the first three, the last two and anyone explicitly identified as a joint first or corresponding author. A recognized team byline stays intact.
+
+On macOS, live runs can fetch up to three selected PDFs from arXiv and read the first page locally. Unclear affiliations are flagged as unverified. This step uses no extra model calls. [How it handles data](docs/privacy.md).
 
 ## Why PaperPulse?
 
@@ -32,12 +36,12 @@ PaperPulse checks for duplicates, topic matches and evidence in the abstract. Mo
 
 ## Quick start
 
-Unzip the [source package](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.3.0/PaperPulse-v0.3.0.zip) and open a terminal in the folder containing `paperpulse.py`. The core runs on macOS with Python 3.9 or newer and uses only the standard library.
+Unzip the [source package](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.4.0/PaperPulse-v0.4.0.zip) and open a terminal in the folder containing `paperpulse.py`. The core runs on macOS with Python 3.9 or newer and uses only the standard library.
 
 **Try the offline demo.** This command needs no account, network access or library.
 
 ```sh
-python3 paperpulse.py demo
+python3 paperpulse.py demo --language en
 ```
 
 Open `runs/demo/digest.html`. For another run, add `--out runs/another-demo`. To explore the review options offline, open `docs/showcase.html` from the extracted folder.

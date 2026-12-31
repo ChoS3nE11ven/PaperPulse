@@ -5,6 +5,7 @@ from email.message import EmailMessage
 from email.policy import SMTP
 from email.parser import BytesParser
 import html, re
+from . import bylines
 from .support import ensure, ID, save
 
 MAX_PAPERS = 3
@@ -96,11 +97,20 @@ def generate(selection, ranking, edition, out, demo=False):
         )
         icon = "⭐ " if i == 1 else ""
         label = f"{icon}{i:02}. {short}"
-        references = ["演示数据，无论文链接"] if demo else [a, pdf]
+        references = ["演示数据，无论文链接" if zh else "Fictional example, no links"] if demo else [a, pdf]
+        credits = bylines.lines(edition.get("bylines", {}).get(aid), zh)
+        details = [role + "  " + value for role, value in credits]
+        block = "".join(
+            f'<p class="dim" style="color:#54667b;font-size:14px;line-height:1.6;margin:2px 0;overflow-wrap:anywhere">'
+            f'<b class="mint" style="color:#16695e">{role}</b>&nbsp; {esc(value)}</p>'
+            for role, value in credits
+        )
+        credits_html = f'<div style="margin:0 0 12px">{block}</div>' if block else ""
         plain.extend(
             [
                 label,
                 long,
+                *details,
                 "   ".join("〔" + t + "〕" for t in tags),
                 "",
                 question,
@@ -119,7 +129,7 @@ def generate(selection, ranking, edition, out, demo=False):
             bg, fg = ("#daf3ec", "#126957") if not j else ("#ebedfc", "#444f99")
             pills += f'<span class="tag tag{j+1}" style="display:inline-block;white-space:nowrap;padding:3px 10px;margin:0 6px 5px 0;border-radius:6px;color:{fg};background-color:{bg};font-size:12px;font-weight:600;line-height:18px">{esc(t)}</span>'
         links = (
-            "<small>PaperPulse · 虚构示例</small>"
+            f"<small>PaperPulse · {'虚构示例' if zh else 'Fictional example'}</small>"
             if demo
             else f"""<a href="{a}" style="display:inline-block;background-color:#244b8d;color:#ffffff;font-weight:600;font-size:14px;text-decoration:none;border-radius:8px;padding:0 18px;line-height:40px">arXiv ↗</a>&nbsp;&nbsp;<a href="{pdf}" class="pdf" style="display:inline-block;border:1px solid #c7d3e6;border-radius:8px;color:#244b8d;line-height:38px;font-weight:600;font-size:14px;padding:0 16px;text-decoration:none">PDF ↗</a>"""
         )
@@ -128,7 +138,7 @@ def generate(selection, ranking, edition, out, demo=False):
                 f"""<td class="pad story" style="font-family:{face};padding:29px 34px;border-bottom:1px solid #dfe5ec">
         <h2 class="topic heading" style="font-size:25px;line-height:1.26;letter-spacing:-.25px;color:#142845;font-weight:700">{esc(label)}</h2>
         <p class="desc heading" style="color:#243958;margin:6px 0 12px;font-size:17px;line-height:1.4;font-weight:600">{esc(long)}</p>
-        <div style="line-height:1">{pills}</div>
+        {credits_html}<div style="line-height:1">{pills}</div>
         <p class="heading" style="color:#172d45;font-size:16px;line-height:1.6;font-weight:650;margin:13px 0 5px">{esc(question)}</p>
         <p class="body" style="font-size:15px;line-height:1.8;color:#34435a">{rich(claim)}</p>
         <div class="guide" style="background-color:#f3f6f9;border-left:3px solid #63baaa;padding:10px 14px;margin:15px 0 18px;font-size:14px;line-height:1.75;color:#384960"><b class="mint" style="color:#17665b">{tip}</b>&nbsp; {esc(note)}</div>
@@ -138,7 +148,9 @@ def generate(selection, ranking, edition, out, demo=False):
                 "paper",
             )
         )
-    footer = "虚构数据与模拟评分，仅演示排版。" if demo else "根据 arXiv 公开摘要整理。实验数据由作者报告，未独立复现。"
+    footer = "论文、署名与评分均为虚构，仅演示排版。" if demo else "根据 arXiv 公开摘要整理。实验数据由作者报告，未独立复现。"
+    if not zh and demo:
+        footer = "Fictional papers, credits and scores for demonstration only."
     if not zh and not demo:
         footer = "Based on public arXiv abstracts. Reported results have not been independently verified."
     if edition.get("announcements"):

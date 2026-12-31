@@ -1,0 +1,48 @@
+{
+  "ratings": {
+    "9901.00001": [
+      9,
+      8,
+      9,
+      8,
+      null
+    ],
+    "9901.00002": [
+      8,
+      7,
+      8,
+      7,
+      7
+    ],
+    "9901.00003": [
+      7,
+      3,
+      3,
+      2,
+      null
+    ]
+  },
+  "lead": "Can a gripper sense a slip in time? Can a robot recover after a detour? These two fictional studies put the trade-offs to the test.",
+  "papers": [
+    {
+      "id": "9901.00001",
+      "tags": [
+        "Manipulation",
+        "Tactile Sensing"
+      ],
+      "headline": "Can touch predict a slip before a grasp fails?",
+      "finding": "Combining **contact changes and motor current** caught more slips on soft objects in simulation. Rigid objects showed little improvement.",
+      "why": "Check the results by material. Whether the extra sensor pays off may depend on how often the robot handles soft objects."
+    },
+    {
+      "id": "9901.00002",
+      "tags": [
+        "Navigation",
+        "Mapping"
+      ],
+      "headline": "Should a robot backtrack when landmarks move?",
+      "finding": "Revisiting a familiar junction reduced wrong turns but **increased travel time**.",
+      "why": "Compare route length with error rate. Would backtracking still win under a tight deadline?"
+    }
+  ]
+}

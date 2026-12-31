@@ -30,6 +30,9 @@ class DailyTests(unittest.TestCase):
         self.docs = read(cli.SAMPLE / "papers.json")
         self.settings = self.base / "settings.json"
         self.adjust(mailbox=ADDR)
+        enrichment = patch("paperpulse.daily.bylines.enrich")
+        self.enrich = enrichment.start()
+        self.addCleanup(enrichment.stop)
         self.fetch = patch.object(arxiv, "fetch", return_value=self.docs)
         self.source = self.fetch.start()
         self.addCleanup(self.fetch.stop)

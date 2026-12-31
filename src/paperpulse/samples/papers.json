@@ -2,12 +2,69 @@
   "9901.00001": {
     "title": "SoftTrace: Detecting Slip Before a Grasp Fails",
     "abstract": "We evaluate tactile slip detection by comparing contact changes against motor current. In synthetic trials, the fused detector reduces missed slips on soft objects. Rigid objects show little improvement.",
-    "created_date": "2099-01-13"
+    "created_date": "2099-01-13",
+    "byline": {
+      "authors": [
+        "Mira Lin",
+        "Theo Park",
+        "Eva Cole",
+        "Kai Beck",
+        "Ria Wells",
+        "Nico Dale",
+        "Ada Bell",
+        "Jules Reed",
+        "Noa Chen"
+      ],
+      "institutions": [
+        "Larkspur Institute of Robotics",
+        "Northmere University"
+      ],
+      "refs": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "equal": [
+        1,
+        2
+      ],
+      "corresponding": [
+        9
+      ]
+    }
   },
   "9901.00002": {
     "title": "LoopCheck: Finding the Way Back After a Detour",
     "abstract": "A corridor mapping benchmark tests route recovery after landmarks move. Revisiting a previously observed junction reduces wrong turns but adds travel time.",
-    "created_date": "2099-01-13"
+    "created_date": "2099-01-13",
+    "byline": {
+      "team": "Wayfern Navigation Team"
+    }
   },
   "9901.00003": {
     "title": "QuietPalm: A New Slip Detection Benchmark",

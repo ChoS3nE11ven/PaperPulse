@@ -12,7 +12,8 @@ def prepare(config, groups, records, docs, day, history=None, model=None):
         hits = semantic.select(model, config, groups, records, pool, weights)
     else:
         hits = ranking.shortlist(config, pool, weights)
-    return dict(date=day.isoformat(), scanned=len(pool), areas=weights, hits=hits)
+    bylines = {h["id"]: pool[h["id"]]["byline"] for h in hits if "byline" in pool[h["id"]]}
+    return dict(date=day.isoformat(), scanned=len(pool), areas=weights, hits=hits, bylines=bylines)
 
 
 def publish_local(batch, selection, directory, demo=False, *, rules=False):

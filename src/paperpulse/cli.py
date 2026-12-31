@@ -10,7 +10,7 @@ from .support import ensure, read, save, validate
 SAMPLE = Path(__file__).with_name("samples")
 
 
-def demo(out, model=None):
+def demo(out, model=None, language="zh"):
     config = validate(read(SAMPLE / "config.json"))
     docs = read(SAMPLE / "papers.json")
     library = read(SAMPLE / "library.json")
@@ -18,7 +18,8 @@ def demo(out, model=None):
         config, library["groups"], library["records"], docs, date(2099, 1, 15), model=model
     )
     batch["synthetic"] = True
-    selection = read(SAMPLE / "selection.json")
+    batch["language"] = language
+    selection = read(SAMPLE / ("selection-en.json" if language == "en" else "selection.json"))
     count = pipeline.publish_local(batch, selection, out, demo=True)
     save(out / "batch.json", batch)
     print(f"{count} synthetic picks. Open {out/'digest.html'}")
@@ -88,6 +89,7 @@ def parser():
     resolve.add_argument("status", choices=("sent", "unsent"))
     demo_cmd = commands.add_parser("demo", help="Run a synthetic offline example")
     demo_cmd.add_argument("--out", type=Path, default=Path("runs/demo"))
+    demo_cmd.add_argument("--language", choices=["en", "zh"], default="zh")
     demo_cmd.add_argument("--model", type=Path, help="Exercise the optional Paperfind worker")
     prep = commands.add_parser(
         "prepare", help="Read a Zotero snapshot and prepare a local shortlist"
@@ -144,7 +146,7 @@ def main():
         elif args.cmd == "resolve":
             daily.reconcile(args.home, args.status)
         elif args.cmd == "demo":
-            demo(args.out, args.model)
+            demo(args.out, args.model, args.language)
         elif args.cmd == "prepare":
             prepare(args)
         elif args.cmd == "score":

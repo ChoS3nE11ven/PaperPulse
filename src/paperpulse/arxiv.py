@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import http.client
 import urllib.error
 import time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+from .bylines import from_atom
 from .support import ID, ensure
 
 
@@ -34,7 +35,12 @@ def parse(raw, begin, end, *, announcements=False):
             summary = field("summary")
             if announcements and summary.startswith("arXiv:"):
                 summary = summary.partition("Abstract:")[2].strip() or summary
-            works[aid] = dict(title=field("title"), abstract=summary, created_date=str(published))
+            works[aid] = dict(
+                title=field("title"),
+                abstract=summary,
+                created_date=str(published),
+                byline=from_atom(entry),
+            )
     return works, older, len(rows)
 
 
@@ -78,7 +84,7 @@ def fetch(categories, begin, end):
             )
             request = urllib.request.Request(
                 "https://export.arxiv.org/api/query?" + params,
-                headers={"User-Agent": "PaperPulse/0.3"},
+                headers={"User-Agent": "PaperPulse/0.4"},
             )
             if last is not None:
                 time.sleep(max(0, 3.2 - (time.monotonic() - last)))
@@ -107,7 +113,7 @@ def recent(categories, begin, end):
     for category in dict.fromkeys(categories):
         time.sleep(3.2)
         req = urllib.request.Request(
-            "https://rss.arxiv.org/atom/" + category, headers={"User-Agent": "PaperPulse/0.3"}
+            "https://rss.arxiv.org/atom/" + category, headers={"User-Agent": "PaperPulse/0.4"}
         )
         page, _, _ = parse(download(req, 30), begin, end, announcements=True)
         works.update(page)

@@ -10,20 +10,20 @@ FILES = set(
 .gitignore RELEASE.md assets/logo.svg assets/banner.svg assets/badges.svg LICENSE README.md THIRD_PARTY.md paperpulse.py pyproject.toml requirements-semantic.txt
 src/paperpulse/presets/default.json src/paperpulse/presets/robotics.json docs/design.md docs/privacy.md
 prompts/research_review.md examples/preview.html examples/preview-en.html
-scripts/check_release.py scripts/download_model.py scripts/install.sh tests/test_core.py tests/test_daily.py README.zh-CN.md docs/automation.md docs/showcase.html
+scripts/check_release.py scripts/download_model.py scripts/install.sh tests/test_core.py tests/test_bylines.py tests/test_daily.py README.zh-CN.md docs/automation.md docs/showcase.html
 """.split()
 )
 FILES.update(
     "src/paperpulse/" + s + ".py"
-    for s in "__init__ arxiv cli encoder model pipeline ranking render review semantic support worker zotero daily setup delivery reviewer schedule".split()
+    for s in "__init__ arxiv bylines cli encoder model pipeline ranking render review semantic support worker zotero daily setup delivery reviewer schedule".split()
 )
 FILES.update(
-    "src/paperpulse/samples/" + s + ".json" for s in "config papers library selection".split()
+    "src/paperpulse/samples/" + s + ".json" for s in "config papers library selection selection-en".split()
 )
 # Only reviewed PNGs can be packaged. Recheck pixels and metadata before a hash update.
 REVIEWED_IMAGES = {
-    "assets/digest-en.png": "284e167d93cd3ff90085e1353c65b0341aa2aae7673f7ec6985cd4c95631d3fb",
-    "assets/digest.png": "9e9e493a18cf370a151dcb9811aa7fcd31cd6785d43f79d3f10669b5cda00720",
+    "assets/digest-en.png": "4e5ece32f6cc19bd5e848f63959de4054761ac734a5764bb522818b5d676d9b3",
+    "assets/digest.png": "0b6bb053d1502891b62a0791964e1348b01e8a92a05bcb4e96954e2f09d78b20",
     "assets/architecture.png": "bfb350dc19ce8483cf6341a9f458429bed81419465acb4815f17642bc1bc9081",
 }
 FILES.update(REVIEWED_IMAGES)

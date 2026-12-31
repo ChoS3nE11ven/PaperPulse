@@ -1,12 +1,12 @@
 ![PaperPulse 每日论文精选](assets/banner.svg)
 
 <p align="center">
-  <img src="assets/badges.svg" width="480" alt="版本 0.3.0 · Python 3.9+ · macOS · Apache 2.0">
+  <img src="assets/badges.svg" width="480" alt="版本 0.4.0 · Python 3.9+ · macOS · Apache 2.0">
 </p>
 
 **让最近读过的论文帮你筛选下一篇。** PaperPulse 从 arXiv 收集新论文，结合关键词和可选的 Zotero 收藏生成候选清单。你可以让自己的 Codex 比较论文的新意、实验依据和局限，每天最多选三篇。
 
-[下载源码包](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.3.0/PaperPulse-v0.3.0.zip) · [快速开始](#快速开始) · [用 Codex 精筛](#用-codex-精筛) · [English](README.md) · [版本说明](RELEASE.md)
+[下载源码包](https://github.com/ChoS3nE11ven/PaperPulse/releases/download/v0.4.0/PaperPulse-v0.4.0.zip) · [快速开始](#快速开始) · [用 Codex 精筛](#用-codex-精筛) · [English](README.md) · [版本说明](RELEASE.md)
 
 ## 一期日报是什么样的
 
@@ -14,7 +14,11 @@
   <a href="assets/digest.png"><img src="assets/digest.png" width="490" alt="虚构日报示例。三篇候选中选出两篇，分别讨论触觉抓取和机器人导航。"></a>
 </p>
 
-这期离线示例使用虚构论文和预设评分。点击图片可以查看大图。实际日报支持中文和英文。
+这份[中文示例](examples/preview.html)中的论文、署名、机构与评分均为虚构。第一篇展示多人署名，第二篇展示团队署名。
+
+**谁做了这项研究？** 论文标题下方列出作者与所属机构。作者达到 8 位时，保留前 3 位、最后 2 位，以及能从原文确认的共同一作和通讯作者。识别出团队署名时，只显示团队名。
+
+在 macOS 上，正式运行时会按需从 arXiv 临时下载最多 3 篇入选论文的 PDF，在本地读取首页。机构无法确认时显示“暂未核实”。这个步骤不会增加模型调用，详见[数据边界](docs/privacy.md)。
 
 ## 为什么用 PaperPulse
 
@@ -35,7 +39,7 @@
 **先离线看效果。** 这条命令无需账号，不联网、不读取个人文库。
 
 ```sh
-python3 paperpulse.py demo
+python3 paperpulse.py demo --language zh
 ```
 
 打开 `runs/demo/digest.html`。再次体验时加上 `--out runs/another-demo`，避免覆盖上次结果。也可以在解压目录里打开 `docs/showcase.html`，了解不同的评审方式。
